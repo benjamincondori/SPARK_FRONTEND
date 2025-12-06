@@ -1,0 +1,62 @@
+<div class="map-container">
+  <!-- Loader mientras carga -->
+  <!-- <div *ngIf="isLoading" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Cargando ubicaciones...</p>
+  </div> -->
+
+  <!-- Mapa de Google -->
+  <google-map
+    [center]="center"
+    [zoom]="zoom"
+    height="100%"
+    width="100%"
+    [options]="mapOptions"
+    (mapClick)="onMapClick()"
+  >
+    <!-- REMOVIDO: Ya no usamos map-marker aquí -->
+    <!-- Los marcadores se renderizan con API nativa -->
+
+    <!-- Polígonos de Zonas (estos sí pueden quedar en el template) -->
+    <ng-container *ngIf="mostrarZonas">
+      <map-polygon
+        *ngFor="let f of zones?.features"
+        [paths]="geoJsonToPaths(f)"
+        [options]="getPolygonOptions(f)"
+        (polygonClick)="onPolygonClick(f, $event)"
+      >
+      </map-polygon>
+    </ng-container>
+  </google-map>
+
+  <!-- Filtros flotantes -->
+  <app-filters
+    (apply)="applyFilters($event)"
+    (toggleZonas)="onToggleZonas($event)"
+    (toggleHeatmap)="onToggleHeatmap($event)"
+  ></app-filters>
+
+  <!-- Leyenda flotante -->
+  <app-legend></app-legend>
+  
+  <div class="map-status-container">
+    <div *ngIf="isLoading" class="small-loading-indicator">
+    <div class="spinner small"></div>
+    <span class="loading-text">Cargando...</span>
+  </div>
+
+  <!-- Contador de puntos (opcional) -->
+  <div class="points-counter">
+    📍 {{ totalPuntosMostrados }} puntos
+  </div>
+
+  <!-- Tooltip -->
+  <div
+    *ngIf="tooltip.visible"
+    class="tooltip show"
+    [style.top.px]="tooltip.y"
+    [style.left.px]="tooltip.x"
+  >
+    {{ tooltip.text }}
+  </div>
+</div>

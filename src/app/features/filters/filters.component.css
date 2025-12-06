@@ -1,0 +1,291 @@
+.filters-container {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+
+  width: 280px;
+  background: #fff;
+
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+
+  font-family: "Inter", Arial, sans-serif;
+  z-index: 10;
+
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Título */
+.filters-title {
+  margin: 0 0 14px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Grupos de filtros */
+.filters-group {
+  border-bottom: 1px solid #e9e9e9;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+/* Campos */
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.field span {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: #333;
+}
+
+.field select,
+.field input {
+  padding: 8px;
+  border-radius: 8px;
+
+  border: 1px solid #d3d3d3;
+  background-color: #fafafa;
+
+  font-size: 13px;
+
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.field select:focus,
+.field input:focus {
+  border-color: #1976d2;
+  background: #fff;
+  outline: none;
+}
+
+/* Botón aplicar */
+.apply-btn {
+  width: 100%;
+  padding: 10px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #1976d2;
+  color: white;
+
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: background 0.2s, transform 0.1s;
+}
+
+.apply-btn:hover {
+  background: #125a9c;
+}
+
+.apply-btn:active {
+  transform: scale(0.98);
+}
+
+/* Mostrar zonas: switch moderno */
+.zonas-container, .toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: 14px;
+  margin-top: 14px;
+}
+
+.switch-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* SWITCH */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 22px;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  background-color: #ccc;
+  border-radius: 22px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  transition: 0.3s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 2px;
+  bottom: 2px;
+
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+input:checked + .slider {
+  background-color: #1976d2;
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+/* Header clickeable */
+.filters-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.filters-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.material-icons {
+  font-size: 20px;
+  color: #444;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.filters-header .arrow {
+  transition: transform 0.25s ease;
+}
+
+.filters-header .arrow.open {
+  transform: rotate(180deg);
+}
+
+/* Contenedor colapsable */
+.filters-content {
+  max-height: 0px;
+  overflow: hidden;
+  padding-top: 0;
+  transition: max-height 0.25s ease, padding-top 0.25s ease;
+}
+
+.filters-content.open {
+  max-height: 800px; /* suficiente para contener todo */
+  padding-top: 15px; /* antes usado como margin-top */
+}
+
+/* Contenedor interno con scroll */
+.filters-scroll {
+  max-height: 700px; 
+  overflow-y: auto;
+  padding-right: 6px; /* para evitar que tape el scroll */
+}
+
+/* Personalizar el scrollbar (opcional, elegante) */
+.filters-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.filters-scroll::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+.filters-scroll::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+.filters-header:hover .material-icons {
+  color: #1976d2;
+}
+
+.header-divider {
+  width: 100%;
+  height: 1px;
+  background: #e5e5e5;
+  margin-top: 0;
+  opacity: 0;
+  transform: scaleX(0.8);
+  transition: opacity 0.25s ease, transform 0.25s ease, margin 0.25s ease;
+}
+
+/* Cuando el panel está abierto */
+.header-divider.open {
+  opacity: 1;
+  transform: scaleX(1);
+  margin: 20px 0 0 0;
+}
+
+.date-section {
+  margin-top: 12px;
+}
+
+.date-section h4 {
+  font-size: 14px;
+  margin: 4px 0 8px 0;
+  font-weight: bold;
+}
+
+.date-mode {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.date-mode button {
+  flex: 1;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #f7f7f7;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+
+.date-mode button.active {
+  background: #1976d2;
+  color: white;
+  border-color: #1976d2;
+}
+
+.fecha-rango {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fecha-discreta {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+/* Animación suave */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+

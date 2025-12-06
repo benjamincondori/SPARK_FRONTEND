@@ -1,0 +1,57 @@
+.legend-card {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 180px;
+  background: #fff;
+  padding: 14px;
+  border-radius: 10px;
+
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
+
+  font-family: "Roboto", sans-serif;
+  z-index: 10;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.legend-title {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.legend-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-right: 10px;
+  border: 2px solid #fff;
+  box-shadow: 0 0 4px rgba(0,0,0,0.25);
+}
+
+.legend-label {
+  font-size: 13px;
+  color: #444;
+}
+
+.legend-description {
+  font-size: 11px;
+  color: #555;
+  margin-top: 10px;
+  margin-bottom: 1px;
+  line-height: 1.35;
+}
+
+
+/* Animación suave */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,159 @@
+<div class="filters-container">
+  <div class="filters-header" (click)="toggleOpen()">
+    <h3>Filtros</h3>
+    <span class="material-icons arrow" [class.open]="isOpen">
+      expand_more
+    </span>
+  </div>
+  
+  <div class="header-divider" [class.open]="isOpen"></div>
+  
+  <div class="filters-content" [class.open]="isOpen">
+    <div class="filters-scroll">
+      <!-- Grupo de filtros -->
+      <div class="filters-group">
+        <label class="field">
+          <span>Zona</span>
+          <select [(ngModel)]="filtros.zona">
+            <option value="">Todas</option>
+            <option *ngFor="let z of filtrosLista.zonas" [value]="z">{{ z }}</option>
+          </select>
+        </label>
+    
+        <label class="field">
+          <span>Compañía</span>
+          <select [(ngModel)]="filtros.compania">
+            <option value="">Todas</option>
+            <option *ngFor="let c of filtrosLista.companias" [value]="c">{{ c }}</option>
+          </select>
+        </label>
+    
+        <label class="field">
+          <span>Altitud</span>
+          <select [(ngModel)]="filtros.altitud">
+            <option value="">Todas</option>
+            <option *ngFor="let a of filtrosLista.altitudCategorias" [value]="a">{{ a }}</option>
+          </select>
+        </label>
+    
+        <label class="field">
+          <span>Cobertura</span>
+          <select [(ngModel)]="filtros.cobertura">
+            <option value="">Todas</option>
+            <option *ngFor="let c of filtrosLista.coberturaCategorias" [value]="c">{{ c }}</option>
+          </select>
+        </label>
+    
+        <label class="field">
+          <span>Velocidad</span>
+          <select [(ngModel)]="filtros.velocidad">
+            <option value="">Todas</option>
+            <option *ngFor="let v of filtrosLista.velocidadCategorias" [value]="v">{{ v }}</option>
+          </select>
+        </label>
+    
+        <label class="field">
+          <span>Batería</span>
+          <select [(ngModel)]="filtros.bateria">
+            <option value="">Todas</option>
+            <option *ngFor="let b of filtrosLista.bateriaCategorias" [value]="b">
+              {{ b }}
+            </option>
+          </select>
+        </label>
+        
+        <div class="date-section">
+          <label class="field">
+            <span>Fecha</span>
+          </label>
+
+          <!-- Selector tipo tab -->
+          <div class="date-mode">
+            <button 
+              [class.active]="modoFecha === 'rango'" 
+              (click)="modoFecha = 'rango'">
+              Rango
+            </button>
+
+            <button 
+              [class.active]="modoFecha === 'discreto'" 
+              (click)="modoFecha = 'discreto'">
+              Año / Mes / Día
+            </button>
+          </div>
+
+          <!-- RANGO DE FECHAS -->
+          <div *ngIf="modoFecha === 'rango'" class="fecha-rango">
+            <label class="field">
+              <span>Desde</span>
+              <input type="datetime-local" [(ngModel)]="filtros.from">
+            </label>
+
+            <label class="field">
+              <span>Hasta</span>
+              <input type="datetime-local" [(ngModel)]="filtros.to">
+            </label>
+          </div>
+
+          <!-- FECHA DISCRETA -->
+          <div *ngIf="modoFecha === 'discreto'" class="fecha-discreta">
+            <label class="field">
+              <span>Año</span>
+              <select [(ngModel)]="filtros.year">
+                <option value="">Todos</option>
+                <option *ngFor="let y of years" [value]="y">{{ y }}</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Mes</span>
+              <select [(ngModel)]="filtros.month">
+                <option value="">Todos</option>
+                <option *ngFor="let m of months; let idx = index" [value]="idx+1">
+                  {{ m }}
+                </option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Día</span>
+              <select [(ngModel)]="filtros.day">
+                <option value="">Todos</option>
+                <option *ngFor="let d of days" [value]="d">
+                  {{ d }}
+                </option>
+              </select>
+            </label>
+          </div>
+
+        </div>
+      </div>
+    
+      <button class="apply-btn" (click)="submitFilters()">Aplicar filtros</button>
+    
+      <!-- Mostrar zonas -->
+      <div class="zonas-container">
+        <label class="switch-label">
+          Mostrar zonas
+          <label class="switch">
+            <input type="checkbox" [(ngModel)]="mostrarZonas" (change)="onToggleZonasChange()" />
+            <span class="slider"></span>
+          </label>
+        </label>
+      </div>
+      
+      <div class="toggle-row">
+        <label class="switch-label">
+          Mostrar Heatmap
+          <label class="switch">
+            <input type="checkbox" [(ngModel)]="mostrarHeatmap" (change)="onToggleHeatmapChange()" />
+            <span class="slider"></span>
+          </label>
+        </label>
+      </div>
+
+
+    </div>
+  </div>
+
+</div>

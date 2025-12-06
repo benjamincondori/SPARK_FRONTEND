@@ -1,0 +1,13 @@
+<div class="legend-card">
+  <h4 class="legend-title">Señal / Cobertura</h4>
+
+  <div class="legend-item" *ngFor="let item of legend">
+    <span class="legend-color" [style.background]="item.color"></span>
+    <span class="legend-label">{{ item.label }}</span>
+  </div>
+  
+  <p class="legend-description">
+    Representa la intensidad de la señal recibida en ese lugar.
+  </p>
+</div>
+
